@@ -1,264 +1,332 @@
+
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import CTASection from '@/components/CTASection.astro';
 import RelatedResources from '@/components/RelatedResources.astro';
 import { CONTACT, SITE } from '@/lib/site';
 
-const products = [
+const freshProducts = [
   {
     name: 'Red Apples',
+    keyword: 'Red apple export from Iran',
     description:
-      'Crisp, colorful red apple varieties sourced from Iranian orchards, sized and graded for international wholesale buyers.',
+      'Explore Iranian red apple sourcing for importers, wholesalers and fruit distributors. Variety, size, grade, packaging and seasonal availability can be discussed for each order.',
     href: '/red-apple-export/',
     accent: 'bg-apple-50 border-apple-100',
     dot: 'bg-apple-500',
   },
   {
     name: 'Golden Apples',
+    keyword: 'Golden apple wholesale supplier',
     description:
-      'Golden-yellow apples with a balanced sweet flavor, carefully handled from harvest to export packing.',
+      'Golden and yellow apple sourcing options from Iran for wholesale and commercial buyers. Specifications and availability are confirmed according to the season and destination.',
     href: '/golden-apple-export/',
     accent: 'bg-gold-50 border-gold-100',
     dot: 'bg-gold-400',
   },
   {
     name: 'Green Apples',
+    keyword: 'Green apple export supplier',
     description:
-      'Fresh, tangy green apples selected for firmness and shelf life, ready for long-distance export shipments.',
+      'Discuss fresh green apple sourcing for wholesale markets, including size selection, quality requirements, packaging and delivery arrangements.',
     href: '/green-apple-export/',
     accent: 'bg-forest-50 border-forest-100',
     dot: 'bg-forest-500',
   },
 ];
 
-const strengths = [
+const processedProducts = [
   {
-    title: 'Orchard-level sourcing in West Azerbaijan',
+    name: 'Dried Apples',
     description:
-      'SibExport is based in Urmia, one of Iran\u2019s principal apple-growing regions. Working close to the orchards means we can follow fruit from the tree through sorting, packing and loading \u2014 and step in early when something threatens quality.',
+      'Dried apple slices, rings and other formats for food manufacturers, distributors and wholesale buyers. Product form, moisture level, packaging and specifications should be confirmed with the producer.',
+    href: '/dried-apple-export/',
+    code: 'HS 0813.30',
   },
   {
-    title: 'Export-grade sorting and grading discipline',
+    name: 'Apple Juice Concentrate',
     description:
-      'Every order is packed against an agreed specification: size count, color, firmness and freedom from defects. Buyers receive what was confirmed, because the specification is written down before the first carton is filled.',
+      'Apple juice concentrate sourcing inquiries for beverage manufacturers and ingredient buyers. Brix level, clarity, packaging, microbiological requirements and technical specifications must be agreed.',
+    href: '/apple-juice-concentrate-export/',
+    code: 'HS 2009.71 / 2009.79',
+  },
+  {
+    name: 'Apple Puree',
+    description:
+      'Apple puree sourcing inquiries for food processors and industrial buyers. Processing method, consistency, packaging and product composition should be specified.',
+    href: '/apple-puree-export/',
+    code: 'HS classification depends on product',
+  },
+  {
+    name: 'Apple Juice',
+    description:
+      'Apple juice sourcing inquiries for beverage companies, distributors and wholesale buyers. Product type, concentration, packaging and destination requirements need confirmation.',
+    href: '/apple-juice-export/',
+    code: 'HS 2009.71 / 2009.79',
+  },
+  {
+    name: 'Apple Cider Vinegar',
+    description:
+      'Apple cider vinegar sourcing inquiries for food distributors and commercial buyers. Acidity, filtration, packaging and labeling requirements should be defined before ordering.',
+    href: '/apple-cider-vinegar-export/',
+    code: 'HS 2209.00',
+  },
+  {
+    name: 'Apple Pectin',
+    description:
+      'Apple pectin sourcing inquiries for food manufacturers and ingredient distributors. Purity, functionality, technical documentation and intended application are important.',
+    href: '/apple-pectin-export/',
+    code: 'HS 1302.20',
+  },
+  {
+    name: 'Apple Pomace',
+    description:
+      'Apple pomace and related by-product sourcing inquiries for feed, food ingredient and industrial applications. Composition and intended use determine the commercial specification.',
+    href: '/apple-pomace-export/',
+    code: 'Classification depends on use',
+  },
+  {
+    name: 'Apple Powder',
+    description:
+      'Apple powder sourcing inquiries for food processing, ingredient manufacturing and product development. Moisture, particle size, processing method and packaging require confirmation.',
+    href: '/apple-powder-export/',
+    code: 'Classification depends on processing',
+  },
+];
+
+const strengths = [
+  {
+    title: 'Located in Urmia, West Azerbaijan',
+    description:
+      'SibExport is based in Urmia, in northwest Iran, an important apple-producing region. Our location provides a practical starting point for discussing regional apple sourcing, seasonal availability and export logistics.',
+  },
+  {
+    title: 'Specifications agreed before ordering',
+    description:
+      'Commercial details should be clear before a transaction proceeds. Variety, size, grade, packaging, quantity and destination requirements can be documented and reviewed as part of the quotation process.',
   },
   {
     title: 'Direct commercial communication',
     description:
-      'You speak with the people who actually handle your fruit \u2014 not an intermediary chain. Inquiries are answered in clear English on WhatsApp, by phone or by email, and questions about grades, packing or documents get direct answers.',
+      'International buyers can contact SibExport by WhatsApp, phone or email to discuss product requirements, request information and clarify the commercial terms of a potential order.',
   },
   {
-    title: 'Documentation handled to destination requirements',
+    title: 'Destination-focused export planning',
     description:
-      'Fresh fruit only moves as fast as its paperwork. We coordinate the export documents your customs clearance requires \u2014 commercial invoice, packing list, certificate of origin and phytosanitary certification \u2014 so cargo is not held at the border over avoidable formalities.',
+      'Export documentation and shipping arrangements depend on the product, destination country and applicable regulations. Requirements should be checked for each shipment before an order is confirmed.',
   },
 ];
 
 const steps = [
   {
-    title: 'Inquiry & Requirements',
+    title: 'Send Your Inquiry',
     description:
-      'Share the variety, volume, grade and destination you need through our quotation form or WhatsApp.',
+      'Tell us the product, variety, required quantity, quality specifications and destination country.',
   },
   {
-    title: 'Quotation & Confirmation',
+    title: 'Review Requirements',
     description:
-      'We respond with a tailored offer covering pricing terms, packaging and delivery options.',
+      'We review the requested specifications, seasonal availability and relevant commercial requirements.',
   },
   {
-    title: 'Sourcing & Quality Control',
+    title: 'Receive a Quotation',
     description:
-      'Apples are sourced from trusted orchards, then sorted, graded and inspected to your specification.',
+      'A commercial offer can be prepared around the confirmed product, quantity, packaging and delivery terms.',
   },
   {
-    title: 'Packing & Documentation',
+    title: 'Confirm the Order',
     description:
-      'Fruit is packed in export-standard cartons with complete shipping and phytosanitary documentation.',
+      'Product specifications, inspection arrangements, payment terms and documentation responsibilities should be agreed in writing.',
   },
   {
-    title: 'Shipping & Delivery',
+    title: 'Prepare Shipment',
     description:
-      'Cargo is dispatched via agreed transport routes with updates shared throughout the journey.',
+      'Sourcing, packing, export documentation and transport are coordinated according to the agreed order and applicable regulations.',
   },
 ];
 
 const faqs = [
   {
-    q: 'What apple products can I inquire about?',
-    a: 'SibExport supplies red, golden and green apple classes sourced from Iranian orchards. Within each class we discuss variety, size count, grade and packing configuration against your market\u2019s requirements. Seasonal availability is always confirmed per order rather than assumed.',
+    q: 'What products can I inquire about through SibExport?',
+    a: 'SibExport provides information and sourcing inquiries for fresh Iranian red, golden and green apples, as well as selected apple-based products such as dried apples, apple juice concentrate, puree, juice, vinegar, pectin, pomace and apple powder. Availability and supplier specifications must be confirmed for each product and order.',
   },
   {
-    q: 'How do I request a wholesale quotation?',
-    a: 'Use the quotation request form, message us on WhatsApp, or send an email. The most useful inquiries include the variety or color class, target sizes, estimated volume, packing preference and destination country. You will receive a tailored offer based on what you actually need.',
+    q: 'Does SibExport offer wholesale apple exports from Iran?',
+    a: 'SibExport focuses on commercial apple sourcing and wholesale export inquiries from Iran. Buyers should provide their required variety, size, grade, quantity, packaging and destination so that availability and the feasibility of an offer can be reviewed.',
   },
   {
-    q: 'Which destination markets do you serve?',
-    a: 'Our position in northwest Iran supports efficient shipments to Iraq, the United Arab Emirates, Russia, Armenia, Azerbaijan and Central Asia, as well as other markets where trade is legally and commercially feasible. We confirm destination options honestly for each order \u2014 we do not claim routes we cannot currently serve.',
+    q: 'How can I request an apple export quotation?',
+    a: 'You can use the Request a Quotation page or contact SibExport through WhatsApp or email. Include the product, estimated quantity, destination country, preferred packaging and any technical or quality requirements. Complete information helps us assess the inquiry more accurately.',
   },
   {
-    q: 'Can packaging be adapted to my market?',
-    a: 'Yes. Export carton specification, interior packaging, pallet configuration and labeling are all confirmed per order. If your market expects a particular carton count, net weight or retail-ready format, tell us during the quotation stage so it is built into the offer.',
+    q: 'Which Iranian apple varieties are available?',
+    a: 'Variety and size availability depend on the harvest season, storage conditions and current sourcing options. Buyers should specify the preferred variety or describe the required color, size and quality profile. Availability is confirmed before a commercial offer is made.',
   },
+  {
+    q: 'Can packaging be customized for international buyers?',
+    a: 'Packaging requirements can be discussed according to the product, destination market and buyer specifications. Relevant details may include carton weight, packaging material, labeling, pallet configuration and retail or industrial packaging. Final options must be confirmed with the supplier.',
+  },
+  {
+    q: 'Which countries can receive Iranian apple shipments?',
+    a: 'Potential destination markets depend on current trade regulations, import permissions, logistics, payment arrangements and the product involved. Contact SibExport with your destination country so the feasibility of the requested shipment can be reviewed. No route should be assumed available without confirmation.',
+  },
+  {
+    q: 'What export documents may be required?',
+    a: 'Depending on the product and destination, documents may include a commercial invoice, packing list, certificate of origin, phytosanitary certificate for applicable fresh agricultural products and other documents required by the importing country. The exact requirements must be verified for each shipment.',
+  },
+  {
+    q: 'Are the HS codes on this website final customs classifications?',
+    a: 'No. HS codes shown on product pages are general classification references, not a binding customs ruling. The correct classification can depend on the product composition, processing method, concentration, intended use and national tariff schedule. Buyers and exporters should verify the applicable code with customs or a qualified customs specialist.',
+  },
+];
+
+const markets = [
+  'Iraq',
+  'United Arab Emirates',
+  'Russia',
+  'Armenia',
+  'Azerbaijan',
+  'Central Asia',
 ];
 ---
 
 <BaseLayout
-  title="SibExport — Iranian Apple Exporter & Wholesale Supplier"
-  description="SibExport is an Iranian apple exporter supplying fresh red, golden and green apples in bulk to international importers, distributors and wholesale buyers. Request a quotation."
+  title="Iranian Apple Exporter & Wholesale Supplier | SibExport"
+  description="Explore Iranian fresh apples and apple-based products through SibExport. Wholesale sourcing inquiries, product specifications and export information from Urmia, Iran. Request a quotation."
   path="/"
   ogImage="/images/home-hero.png"
 >
-  <!-- Hero -->
+  <!-- HERO -->
   <section class="relative overflow-hidden bg-forest-950">
     <div
       class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#2B5443_0%,#1D372D_55%,#0E1F18_100%)]"
       aria-hidden="true"
-    >
-    </div>
+    ></div>
+
     <div
       class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-gold-400/10 blur-3xl"
       aria-hidden="true"
-    >
-    </div>
+    ></div>
+
     <div
       class="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-forest-400/10 blur-3xl"
       aria-hidden="true"
-    >
-    </div>
+    ></div>
 
     <div class="container-site relative py-20 sm:py-24 lg:py-32">
       <div class="max-w-3xl">
-        <p
-          class="eyebrow text-gold-300"
-          style="animation: fade-in 0.6s ease-out both;"
-        >
-          Iranian Apple Export &amp; Wholesale Supply
+        <p class="eyebrow text-gold-300">
+          Iranian Apple Export &amp; Wholesale Sourcing
         </p>
-        <h1
-          class="mt-4 text-4xl font-bold leading-[1.15] text-white sm:text-5xl lg:text-6xl"
-          style="animation: fade-in-up 0.7s ease-out both;"
-        >
-          From Iranian Orchards to
+
+        <h1 class="mt-4 text-4xl font-bold leading-[1.15] text-white sm:text-5xl lg:text-6xl">
+          Iranian Apples for
           <span class="text-gold-300">Global Markets</span>
         </h1>
-        <p
-          class="mt-4 text-lg font-medium text-forest-100 sm:text-xl"
-          style="animation: fade-in-up 0.7s ease-out 0.1s both;"
-        >
-          Premium Iranian Apples for Global Markets
+
+        <p class="mt-5 text-lg font-medium text-forest-100 sm:text-xl">
+          {SITE.tagline}
         </p>
-        <p
-          class="mt-6 max-w-2xl text-base leading-relaxed text-forest-100/90 sm:text-lg"
-          style="animation: fade-in-up 0.7s ease-out 0.2s both;"
-        >
-          SibExport is an Iranian apple exporter and wholesale supplier based
-          in Urmia, West Azerbaijan. We source fresh red, golden and green
-          apples from established regional orchards and supply them to
-          importers, wholesale distributors and commercial buyers in
-          international markets \u2014 with written specifications, disciplined
-          grading and export-standard packing.
+
+        <p class="mt-6 max-w-2xl text-base leading-relaxed text-forest-100/90 sm:text-lg">
+          SibExport connects international buyers with fresh Iranian apples
+          and selected apple-based product sourcing opportunities. Based in
+          Urmia, West Azerbaijan, we help importers, wholesalers, distributors
+          and commercial buyers discuss product specifications, seasonal
+          availability, packaging and export requirements.
         </p>
-        <div
-          class="mt-9 flex flex-col gap-3 sm:flex-row"
-          style="animation: fade-in-up 0.7s ease-out 0.3s both;"
-        >
+
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
           <a
             href="/request-a-quotation/"
             class="inline-flex items-center justify-center gap-2 rounded-md bg-white px-7 py-3.5 text-sm font-semibold text-forest-900 shadow-md transition-all duration-200 hover:bg-forest-50 hover:shadow-lg"
           >
             Request a Quotation
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
           </a>
+
           <a
             href={CONTACT.whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center justify-center gap-2 rounded-md border border-forest-300/40 px-7 py-3.5 text-sm font-semibold text-white transition-all duration-200 hover:bg-forest-900/60"
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.074-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
-            WhatsApp Us
+            WhatsApp for Business Inquiries
           </a>
         </div>
+
+        <p class="mt-5 text-xs text-forest-200">
+          Fresh produce sourcing · Processed apple product inquiries · Export information
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- Introduction prose -->
+  <!-- INTRODUCTION -->
   <section class="container-site py-16 lg:py-20">
     <div class="prose-site mx-auto max-w-3xl">
-      <h2>Buying Iranian apples, done professionally</h2>
+      <h2>Iranian Apple Export and Wholesale Sourcing</h2>
+
       <p>
-        International apple trade runs on a simple formula: buyers need
-        consistent fruit, delivered on confirmed terms, at a price that works
-        for both sides. Everything complicated about it — sourcing across
-        dozens of orchards, grading to different countries' expectations,
-        documentation, borders, cold chains — is execution detail in service
-        of that formula. SibExport was built around getting the execution
-        right.
+        Iran has a diverse apple-growing industry, with commercial production
+        across several regions. West Azerbaijan, in the northwest of the
+        country, is one of the regions associated with Iranian apple
+        production. Its location makes Urmia a practical base for discussing
+        regional sourcing and trade opportunities.
       </p>
+
       <p>
-        We are an Iranian apple exporter and wholesale supplier based in
-        Urmia, the commercial center of West Azerbaijan and one of the most
-        productive apple regions in the country. From this position we source
-        <strong>fresh red, golden and green apples in bulk</strong> for
-        importers, wholesale distributors, supermarket purchasing departments,
-        fruit traders and sourcing agents across regional and international
-        markets.
+        SibExport focuses on connecting international buyers with
+        <strong>fresh Iranian red, golden and green apples</strong> and
+        selected apple-based product inquiries. Our website provides
+        information to help importers and distributors define their
+        requirements before requesting a commercial offer.
       </p>
+
       <p>
-        Our way of working is deliberately unglamorous. We agree a written
-        specification with every buyer before sourcing begins: the category,
-        the size count, the grade, the packing. We inspect against it at
-        sourcing, at packing and at loading. We confirm what the season can
-        actually deliver instead of promising a variety list we may not be
-        able to honor. And when a destination or a volume does not make
-        commercial sense, we say so at quotation stage rather than after the
-        buyer's deposit.
+        Successful wholesale trade starts with clear specifications.
+        Variety, size, grade, quantity, packaging, delivery terms and
+        destination requirements should be discussed before an order is
+        confirmed. This helps both parties understand what is being offered
+        and what is expected.
       </p>
+
+      <h3>Who can contact SibExport?</h3>
+
       <p>
-        Buyers who work with other origins often notice the difference in
-        small moments: the answer about size availability that comes back the
-        same day; the packing plan that arrives before it is needed; the
-        quotation whose numbers still mean something three weeks later. That
-        is the experience we sell — the apples are how we prove it.
+        Our website is intended for fruit importers, wholesale distributors,
+        supermarket purchasing teams, food manufacturers, ingredient buyers,
+        sourcing agents and commercial trading companies looking into Iranian
+        apple supply.
       </p>
-      <h3>What you can inquire about</h3>
+
       <p>
-        The commercial categories on this site reflect what we actively
-        source and supply: <a href="/red-apple-export/">red apple export from
-        Iran</a> for volume and retail programs, <a
-        href="/golden-apple-export/">golden apples</a> for sweet-profile
-        markets, and <a href="/green-apple-export/">green apples</a> for
-        buyers completing a three-color range. Within each category, variety
-        availability is confirmed per season against your written
-        specification.
-      </p>
-      <h3>How a first order typically starts</h3>
-      <p>
-        Most new buyers begin with one of two moves. Some send a full
-        specification through the <a href="/request-a-quotation/">quotation
-        form</a> — variety, sizes, volume, destination — and receive a
-        tailored offer. Others start with a short WhatsApp message and build
-        the specification through conversation; both are equally welcome.
-        Either way, the first response you receive is an honest answer about
-        what we can supply, not a sales brochure.
+        Whether you are comparing suppliers, planning a seasonal purchase or
+        exploring a new product category, you can send your requirements
+        through our
+        <a href="/request-a-quotation/">quotation request page</a>
+        or contact our team directly through
+        <a href={CONTACT.whatsappUrl}>WhatsApp</a>.
       </p>
     </div>
   </section>
 
-  <!-- Who we serve -->
+  <!-- BUYER TYPES -->
   <section class="container-site py-16 lg:py-20">
     <div class="reveal mx-auto max-w-2xl text-center">
       <p class="eyebrow">Who We Work With</p>
       <h2 class="mt-2 text-3xl font-bold sm:text-4xl">
-        Built for professional fruit buyers
+        Information for Professional Buyers
       </h2>
       <p class="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-        SibExport exists to make buying Iranian apples straightforward for
-        professionals whose businesses depend on consistent fruit and honest
-        suppliers.
+        Commercial sourcing information for companies involved in fresh
+        produce distribution, food processing and international trade.
       </p>
     </div>
+
     <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {
         [
@@ -266,182 +334,240 @@ const faqs = [
           'Wholesale distributors',
           'Supermarket purchasing teams',
           'Fruit traders and resellers',
-          'Food distribution companies',
-          'Commercial procurement departments',
-          'Sourcing agents',
-          'Fresh produce exporters',
+          'Food manufacturers',
+          'Ingredient procurement teams',
+          'International sourcing agents',
+          'Commercial trading companies',
         ].map((audience) => (
           <div class="reveal flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3.5 shadow-sm">
-            <span class="h-2 w-2 shrink-0 rounded-full bg-forest-500" aria-hidden="true" />
+            <span class="h-2 w-2 shrink-0 rounded-full bg-forest-500" aria-hidden="true"></span>
             <span class="text-sm font-medium text-foreground">{audience}</span>
           </div>
         ))
       }
     </div>
-    <div class="prose-site mx-auto mt-10 max-w-3xl">
-      <h3>What different buyers need from a supplier</h3>
-      <p>
-        A supermarket purchasing department needs traceable, consistent fruit
-        and documentation that survives an audit. A wholesale distributor
-        needs volume that arrives when promised, in a grade their customers
-        recognize on sight. A sourcing agent needs a responsive partner on
-        the ground who reports accurately rather than optimistically. A fruit
-        trader needs pricing that reflects the market they will resell into.
-      </p>
-      <p>
-        The written-specification workflow we use serves all four, because it
-        replaces persuasion with verifiable detail. If your role has
-        requirements you do not see addressed here — audit documentation,
-        private labeling, inspection protocols — raise them at quotation
-        stage. The answer may be yes, or it may be an honest no; either is
-        more useful than a surprise.
-      </p>
-    </div>
   </section>
 
-  <!-- Strengths -->
-  <section class="bg-secondary/60 py-16 lg:py-20">
-    <div class="container-site">
-      <div class="reveal mx-auto max-w-2xl text-center">
-        <p class="eyebrow">Why SibExport</p>
-        <h2 class="mt-2 text-3xl font-bold sm:text-4xl">
-          An Iranian apple supplier that works the way buyers need
-        </h2>
-        <p class="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Importing fresh fruit is a business of details. Here is how we
-          handle the ones that decide whether a shipment succeeds.
-        </p>
-      </div>
-      <div class="mt-12 grid gap-6 sm:grid-cols-2">
-        {
-          strengths.map((item, i) => (
-            <div
-              class="reveal rounded-xl border border-border bg-card p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-              style={`transition-delay:${(i % 2) * 0.08}s`}
-            >
-              <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-forest-50 text-forest-700">
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="m9 12 2 2 4-4" /></svg>
-              </div>
-              <h3 class="mt-5 text-lg font-semibold">{item.title}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-                {item.description}
-              </p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- Products -->
+  <!-- FRESH APPLES -->
   <section class="container-site py-16 lg:py-20">
     <div class="reveal mx-auto max-w-2xl text-center">
-      <p class="eyebrow">Our Products</p>
+      <p class="eyebrow">Fresh Iranian Apples</p>
       <h2 class="mt-2 text-3xl font-bold sm:text-4xl">
-        Iranian apple varieties for every market
+        Fresh Apple Export and Wholesale Supply
       </h2>
       <p class="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-        Iran is one of the world\u2019s major apple producers, and the
-        country\u2019s orchards supply a wide range of commercial varieties.
-        SibExport concentrates on three principal color classes, each with its
-        own commercial profile.
+        Explore the main Iranian apple color categories. Variety, size,
+        grading, packaging and seasonal availability should be confirmed
+        according to the buyer's requirements.
       </p>
     </div>
+
     <div class="mt-12 grid gap-6 md:grid-cols-3">
       {
-        products.map((product) => (
+        freshProducts.map((product) => (
           <a
             href={product.href}
             class={`group rounded-xl border p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${product.accent}`}
           >
             <span class="flex items-center gap-3">
-              <span class={`h-3 w-3 rounded-full ${product.dot}`} aria-hidden="true" />
+              <span class={`h-3 w-3 rounded-full ${product.dot}`} aria-hidden="true"></span>
               <h3 class="text-xl font-semibold text-foreground">
                 {product.name}
               </h3>
             </span>
+
+            <p class="mt-2 text-xs font-semibold text-forest-700">
+              {product.keyword}
+            </p>
+
             <p class="mt-3 text-sm leading-relaxed text-charcoal-light">
               {product.description}
             </p>
+
             <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700">
-              Explore
-              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+              Explore Product
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
             </span>
           </a>
         ))
       }
     </div>
+
     <div class="reveal mt-10 text-center">
-      <a href="/iranian-apple-varieties/" class="btn-secondary"
-        >View all Iranian apple varieties</a
-      >
+      <a href="/iranian-apple-varieties/" class="btn-secondary">
+        Explore Iranian Apple Varieties
+      </a>
     </div>
   </section>
 
-  <!-- Quality & packaging overview -->
+  <!-- PROCESSED PRODUCTS -->
+  <section class="bg-secondary/60 py-16 lg:py-20">
+    <div class="container-site">
+      <div class="reveal mx-auto max-w-3xl text-center">
+        <p class="eyebrow">Processed Apple Products</p>
+        <h2 class="mt-2 text-3xl font-bold sm:text-4xl">
+          Apple-Based Products for Food Industry Buyers
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          In addition to fresh apples, SibExport provides information and
+          sourcing inquiry channels for selected apple-based products.
+          Industrial buyers should specify technical requirements, intended
+          application, packaging and destination before requesting a quotation.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          processedProducts.map((product) => (
+            <a
+              href={product.href}
+              class="group rounded-xl border border-border bg-card p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+            >
+              <h3 class="text-lg font-semibold text-foreground group-hover:text-forest-700">
+                {product.name}
+              </h3>
+
+              <p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+                {product.description}
+              </p>
+
+              <p class="mt-4 text-xs font-semibold text-forest-700">
+                {product.code}
+              </p>
+
+              <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700">
+                Product Information
+                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+
+      <p class="mx-auto mt-8 max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">
+        HS codes displayed on this website are general reference codes only.
+        Final customs classification depends on product composition,
+        processing, intended use and the importing country's tariff schedule.
+        Always verify the applicable classification before shipment.
+      </p>
+    </div>
+  </section>
+
+  <!-- WHY SIBEXPORT -->
+  <section class="container-site py-16 lg:py-20">
+    <div class="reveal mx-auto max-w-2xl text-center">
+      <p class="eyebrow">Why SibExport</p>
+      <h2 class="mt-2 text-3xl font-bold sm:text-4xl">
+        A Practical Starting Point for Iranian Apple Sourcing
+      </h2>
+      <p class="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+        International trade requires clear specifications, realistic
+        expectations and communication throughout the transaction.
+      </p>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2">
+      {
+        strengths.map((item, i) => (
+          <div
+            class="reveal rounded-xl border border-border bg-card p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+            style={`transition-delay:${(i % 2) * 0.08}s`}
+          >
+            <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-forest-50 text-forest-700">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+            </div>
+
+            <h3 class="mt-5 text-lg font-semibold">{item.title}</h3>
+
+            <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+              {item.description}
+            </p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- QUALITY AND PACKAGING -->
   <section class="bg-secondary/60 py-16 lg:py-20">
     <div class="container-site grid items-start gap-10 lg:grid-cols-2">
       <div class="reveal">
-        <p class="eyebrow">Quality &amp; Grading</p>
-        <h2 class="mt-2 text-3xl font-bold">Consistency you can order against</h2>
+        <p class="eyebrow">Quality &amp; Specifications</p>
+        <h2 class="mt-2 text-3xl font-bold">
+          Define Quality Before You Order
+        </h2>
+
         <p class="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Wholesale buyers do not just buy apples \u2014 they buy
-          repeatability. Every SibExport order is packed against a written
-          specification covering size count, color, firmness and allowable
-          defects, agreed before sourcing begins. Fruit is inspected at
-          sourcing, after packing and again at loading.
+          For fresh apple imports, the commercial specification should
+          describe the variety, size count, grade, color, firmness,
+          acceptable defects and packaging requirements. Buyers should
+          establish measurable criteria before confirming an order.
         </p>
+
         <p class="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          We do not make quality claims we cannot evidence. Instead, we define
-          what will be delivered in writing and stand behind it at every
-          inspection point.
+          Inspection arrangements and quality documentation should be
+          discussed and agreed with the relevant supplier before shipment.
         </p>
+
         <a
           href="/apple-quality-specifications/"
           class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700"
         >
-          Read about quality &amp; grading
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          Read Apple Quality Specifications
         </a>
       </div>
+
       <div class="reveal">
-        <p class="eyebrow">Packaging &amp; Preparation</p>
-        <h2 class="mt-2 text-3xl font-bold">Packed to survive the journey</h2>
+        <p class="eyebrow">Export Packaging</p>
+        <h2 class="mt-2 text-3xl font-bold">
+          Packaging Based on Product and Destination
+        </h2>
+
         <p class="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Iranian apples bound for international markets typically travel
-          thousands of kilometers by road or sea. Carton specification,
-          interior packaging, ventilation and pallet configuration all affect
-          the condition your fruit arrives in. We prepare packaging to the
-          destination\u2019s climate, transit length and retail channel.
+          Packaging affects product protection, handling, storage,
+          transportation and presentation in the destination market.
+          Fresh apples and processed apple products may require very
+          different packaging formats.
         </p>
+
         <p class="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Every packing plan is confirmed with the buyer before production
-          begins \u2014 including labeling and any branding your market
-          requires.
+          Carton weight, material, labeling, pallet configuration and
+          industrial packaging should be specified according to the
+          product and buyer's requirements.
         </p>
+
         <a
           href="/apple-packaging/"
           class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-forest-700"
         >
-          Read about export packaging
-          <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
+          Read Apple Export Packaging Information
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Process -->
+  <!-- EXPORT PROCESS -->
   <section class="container-site py-16 lg:py-20">
     <div class="reveal mx-auto max-w-2xl text-center">
       <p class="eyebrow">How It Works</p>
       <h2 class="mt-2 text-3xl font-bold sm:text-4xl">
-        A clear export process from inquiry to delivery
+        From Product Inquiry to Export Planning
       </h2>
       <p class="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-        Importing apples from Iran follows a defined commercial path. We keep
-        every step visible so you always know where your order stands.
+        A clear commercial process helps buyers and suppliers define
+        expectations before a transaction moves forward.
       </p>
     </div>
+
     <ol class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
       {
         steps.map((step, index) => (
@@ -449,7 +575,9 @@ const faqs = [
             <span class="flex h-10 w-10 items-center justify-center rounded-full bg-forest-700 text-sm font-bold text-white">
               {index + 1}
             </span>
+
             <h3 class="mt-4 text-base font-semibold">{step.title}</h3>
+
             <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
               {step.description}
             </p>
@@ -457,164 +585,186 @@ const faqs = [
         ))
       }
     </ol>
+
     <div class="reveal mt-12 text-center">
-      <a href="/apple-export-process/" class="btn-primary"
-        >See the full export process</a
-      >
+      <a href="/apple-export-process/" class="btn-primary">
+        Read the Export Process
+      </a>
     </div>
   </section>
 
-  <!-- Markets -->
+  <!-- MARKETS -->
   <section class="bg-forest-950 py-16 lg:py-20">
     <div class="container-site">
       <div class="reveal mx-auto max-w-2xl text-center">
-        <p class="eyebrow text-gold-300">Target Markets</p>
+        <p class="eyebrow text-gold-300">International Trade</p>
+
         <h2 class="mt-2 text-3xl font-bold text-white sm:text-4xl">
-          Positioned for regional and international trade
+          Discuss Your Destination Market
         </h2>
+
         <p class="mt-4 text-sm leading-relaxed text-forest-100 sm:text-base">
-          Northwest Iran\u2019s position, road infrastructure and seasonal
-          production make it a practical origin for fresh apple shipments to
-          neighboring economies and beyond.
+          Urmia's location in northwest Iran provides a regional starting
+          point for discussing trade opportunities with neighboring and
+          international markets. Actual shipment feasibility depends on
+          current regulations, logistics and commercial conditions.
         </p>
       </div>
+
       <ul
         class="reveal mt-10 flex flex-wrap items-center justify-center gap-3"
-        aria-label="Target export markets"
+        aria-label="Potential destination markets for discussion"
       >
         {
-          [
-            'Iraq',
-            'United Arab Emirates',
-            'Russia',
-            'Armenia',
-            'Azerbaijan',
-            'Central Asia',
-          ].map((market) => (
+          markets.map((market) => (
             <li class="rounded-full border border-forest-700 bg-forest-900 px-5 py-2.5 text-sm font-medium text-forest-100 transition-colors duration-200 hover:border-gold-400/50 hover:text-white">
               {market}
             </li>
           ))
         }
       </ul>
+
       <p class="reveal mx-auto mt-6 max-w-2xl text-center text-xs leading-relaxed text-forest-300">
-        Active trade routes depend on seasonal, commercial and regulatory
-        factors at the time of each order. Contact us to discuss current
-        destination options for your market \u2014 we confirm honestly what we
-        can serve.
+        These are potential markets for commercial discussion, not a
+        guarantee of currently available shipping routes or import approval.
+        Destination requirements must be checked before each transaction.
       </p>
+
+      <div class="mt-8 text-center">
+        <a
+          href="/export-destinations/"
+          class="inline-flex items-center justify-center rounded-md border border-forest-500 px-6 py-3 text-sm font-semibold text-white transition hover:bg-forest-900"
+        >
+          Explore Export Destination Information
+        </a>
+      </div>
     </div>
   </section>
 
-  <!-- Origin story: Urmia -->
+  <!-- URMIA ORIGIN -->
   <section class="container-site py-16 lg:py-20">
     <div class="prose-site mx-auto max-w-3xl">
-      <h2>Why apples from Urmia, West Azerbaijan</h2>
+      <h2>Urmia and the Apple-Producing Region of West Azerbaijan</h2>
 
-<figure class="my-8">
-      <img
-        src="/images/banner-origin.svg"
-        alt="Apple orchards of West Azerbaijan, Iran"
-        width="1200"
-        height="480"
-        loading="lazy"
-        class="w-full rounded-xl border border-border shadow-sm"
-      />
-      <figcaption class="mt-2 text-center text-xs text-muted-foreground">Apple orchards of West Azerbaijan, Iran</figcaption>
-    </figure>
+      <figure class="my-8">
+        <img
+          src="/images/banner-origin.svg"
+          alt="Apple orchards in West Azerbaijan, northwest Iran"
+          width="1200"
+          height="480"
+          loading="lazy"
+          decoding="async"
+          class="w-full rounded-xl border border-border shadow-sm"
+        />
+        <figcaption class="mt-2 text-center text-xs text-muted-foreground">
+          Apple-growing landscapes in West Azerbaijan, Iran
+        </figcaption>
+      </figure>
+
       <p>
-        Not all apple origins are equal, and the differences are not
-        marketing — they are climate. West Azerbaijan sits on a high
-        plateau in Iran's northwest, where cold winters give orchards the
-        dormancy apples need and long, sunny autumn days let fruit develop
-        sugar and color before harvest. The region around Urmia has
-        accumulated generations of apple-growing knowledge: which slopes
-        ripen earliest, which varieties hold best in storage, how a season's
-        weather will show up in the fruit.
+        Urmia is located in West Azerbaijan province in northwest Iran.
+        The wider region has an established agricultural economy and is
+        associated with commercial apple production. Its climate,
+        agricultural experience and location make the province relevant
+        to discussions about Iranian apple sourcing.
       </p>
+
       <p>
-        For a buyer, the practical meaning is this: <strong>apples from this
-        region arrive with the firmness, sugar development and shelf life
-        that wholesale trade requires</strong> — provided the handling
-        between orchard and loading is disciplined. That "provided" is where
-        suppliers differ, and it is why our process emphasizes written
-        specifications and three-stage inspection rather than assurances.
+        For international buyers, the origin of the fruit is only one part
+        of the purchasing decision. Variety, harvest timing, storage,
+        post-harvest handling, grading and transportation all influence
+        the condition of fresh produce when it reaches the destination.
       </p>
+
+      <h3>Seasonality and supply planning</h3>
+
       <p>
-        Being based in Urmia rather than a distant capital also changes what
-        a buyer can expect operationally. Questions about a specific lot can
-        be answered from the packing floor, not from a forwarding email.
-        Problems — a weather event, a storage constraint — surface early,
-        while there is still time to adjust. And when a buyer wants to visit
-        during harvest or meet before a first order, the orchards are
-        minutes away, not a domestic flight.
+        Iranian apple harvest periods vary according to variety,
+        elevation, growing conditions and annual weather. Some fruit
+        enters the market earlier, while other varieties may be stored
+        under suitable conditions to extend the marketing period.
       </p>
-      <h3>The season, in buyer terms</h3>
+
       <p>
-        Iran's apple harvest in this region typically moves from late summer
-        into autumn, with different varieties and elevations ripening in
-        sequence. Early-season fruit goes to market quickly; fruit for later
-        programs moves into cold storage, extending availability across
-        winter and spring. What this means for planning: buyers can usually
-        source Iranian apples for much of the year, but the variety, size
-        profile and price position shift with the season — which is why we
-        confirm availability per order rather than publishing a fixed
-        calendar.
+        Buyers planning seasonal programs should communicate their
+        expected purchasing window, target volume and destination as
+        early as possible. Availability, quality profile and price
+        conditions must be reconfirmed when an order is discussed.
       </p>
+
       <p>
-        If your market's demand pattern is concentrated — Ramadan, festive
-        seasons, a summer peak — tell us. Planning harvest and storage
-        positions against your real demand window is one of the most
-        valuable conversations a buyer and supplier can have, and it works
-        best months ahead rather than weeks.
+        For product information, visit our
+        <a href="/iranian-apple-varieties/">Iranian apple varieties</a>
+        page or contact SibExport with your purchasing requirements.
       </p>
     </div>
   </section>
 
-  <!-- Reasons to contact -->
+  <!-- BUYER REQUIREMENTS -->
   <section class="container-site py-16 lg:py-20">
     <div class="reveal mx-auto max-w-2xl text-center">
-      <p class="eyebrow">Work With Us</p>
+      <p class="eyebrow">For Importers and Distributors</p>
+
       <h2 class="mt-2 text-3xl font-bold sm:text-4xl">
-        Reasons buyers contact SibExport
+        What to Include in Your Inquiry
       </h2>
+
+      <p class="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+        A detailed inquiry makes it easier to evaluate whether a product
+        and shipment can meet your commercial requirements.
+      </p>
     </div>
+
     <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         [
-          'First-time buyers exploring Iranian apple supply for their market',
-          'Established importers seeking an additional, dependable origin',
-          'Buyers needing a specific size count or grade configuration',
-          'Distributors planning seasonal programs around the Iranian harvest',
-          'Trading houses comparing quotes across origins and suppliers',
-          'Sourcing agents requiring a responsive local partner in Urmia',
-        ].map((reason) => (
+          'Product name and variety',
+          'Required quantity and order frequency',
+          'Target size, grade or technical specification',
+          'Destination country and delivery location',
+          'Preferred packaging and labeling',
+          'Expected purchasing or delivery date',
+        ].map((item) => (
           <div class="reveal flex items-start gap-3 rounded-lg border border-border bg-card px-5 py-4 shadow-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0 text-forest-600" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
-            <span class="text-sm leading-relaxed text-foreground">{reason}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 shrink-0 text-forest-600" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5"></path>
+            </svg>
+            <span class="text-sm leading-relaxed text-foreground">{item}</span>
           </div>
         ))
       }
     </div>
+
+    <div class="mt-9 text-center">
+      <a href="/request-a-quotation/" class="btn-primary">
+        Submit Your Product Inquiry
+      </a>
+    </div>
   </section>
 
-  <!-- FAQ preview -->
+  <!-- FAQ -->
   <section class="bg-secondary/60 py-16 lg:py-20">
     <div class="container-site">
       <div class="reveal mx-auto max-w-2xl text-center">
-        <p class="eyebrow">Common Questions</p>
+        <p class="eyebrow">Buyer Questions</p>
         <h2 class="mt-2 text-3xl font-bold sm:text-4xl">
-          Frequently asked questions
+          Frequently Asked Questions About Iranian Apple Export
         </h2>
       </div>
+
       <div class="mx-auto mt-10 max-w-3xl space-y-3">
         {
           faqs.map((faq) => (
             <details class="reveal group rounded-xl border border-border bg-card shadow-sm open:shadow-md">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-xl p-5 text-left font-semibold text-foreground transition-colors duration-200 hover:text-forest-700 [&::-webkit-details-marker]:hidden">
                 {faq.q}
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-45" aria-hidden="true"><path d="M12 5v14" /><path d="M5 12h14" /></svg>
+
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-45" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="M5 12h14"></path>
+                </svg>
               </summary>
+
               <p class="px-5 pb-5 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {faq.a}
               </p>
@@ -622,29 +772,33 @@ const faqs = [
           ))
         }
       </div>
+
       <div class="reveal mt-8 text-center">
-        <a href="/faq/" class="btn-secondary">View all questions</a>
+        <a href="/faq/" class="btn-secondary">
+          View All Frequently Asked Questions
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Resources -->
+  <!-- RESOURCES -->
   <RelatedResources
-    title="Apple export resources from the region"
-    intro="Independent regional resources covering Urmia apple trade and export activity, provided for general commercial reference."
+    title="Regional Apple Export Resources"
+    intro="Explore additional regional information related to apple sourcing and trade. External resources are provided for general reference and do not replace official customs or regulatory guidance."
     links={[
       {
         label: 'Urmia Apple Export and Wholesale',
         href: 'https://www.palude.ir/export/urmia-apple-export-wholesale/',
-        description: 'Regional overview of apple export and wholesale activity from Urmia.',
+        description: 'Regional information about apple export and wholesale activity in Urmia.',
       },
       {
         label: 'Apple Export from Urmia to Turkey and Iraq',
         href: 'https://www.urummarkaz.ir/export-apple-urmia-turkey-iraq',
-        description: 'Regional trade routes for Iranian apples toward Turkey and Iraq.',
+        description: 'Additional regional information about Iranian apple trade routes.',
       },
     ]}
   />
 
+  <!-- FINAL CTA -->
   <CTASection />
 </BaseLayout>
