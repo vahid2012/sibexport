@@ -14,31 +14,35 @@ export type SEOProps = {
 const props = Astro.props;
 
 const SITE_URL = SITE.domain.replace(/\/+$/, '');
-const DEFAULT_IMAGE = `${SITE_URL}/brand/apple-touch-icon.png`;
 
-// Normalize canonical URL
+// This file must exist in public/brand/
+const DEFAULT_IMAGE = `${SITE_URL}/brand/og-default.png`;
+
 const normalizePath = (path?: string) => {
-  if (!path || path === '/') return '/';
+  const rawPath = path || Astro.url.pathname;
 
-  const cleanPath = path
+  const cleanPath = rawPath
     .split('?')[0]
     .split('#')[0]
     .trim();
 
   if (!cleanPath || cleanPath === '/') return '/';
 
-  const normalized = cleanPath.startsWith('/')
-    ? cleanPath
-    : `/${cleanPath}`;
+  const normalized = cleanPath
+    .replace(/\\/g, '/')
+    .replace(/\/+/g, '/');
 
-  return normalized.endsWith('/')
+  const withLeadingSlash = normalized.startsWith('/')
     ? normalized
-    : `${normalized}/`;
+    : `/${normalized}`;
+
+  return withLeadingSlash.endsWith('/')
+    ? withLeadingSlash
+    : `${withLeadingSlash}/`;
 };
 
 const canonicalUrl = `${SITE_URL}${normalizePath(props.path)}`;
 
-// Normalize Open Graph image URL
 const normalizeImage = (value?: string) => {
   if (!value) return DEFAULT_IMAGE;
 
@@ -51,7 +55,22 @@ const normalizeImage = (value?: string) => {
 
 const imageUrl = normalizeImage(props.ogImage);
 
-// Safely serialize structured data
+const imageExtension = imageUrl
+  .split('?')[0]
+  .split('#')[0]
+  .split('.')
+  .pop()
+  ?.toLowerCase();
+
+const imageMimeType =
+  imageExtension === 'jpg' || imageExtension === 'jpeg'
+    ? 'image/jpeg'
+    : imageExtension === 'webp'
+      ? 'image/webp'
+      : imageExtension === 'svg'
+        ? 'image/svg+xml'
+        : 'image/png';
+
 const safeJsonLd = (data: Record<string, unknown>) =>
   JSON.stringify(data).replace(/</g, '\\u003c');
 
@@ -64,11 +83,13 @@ const organizationSchema = {
   '@id': organizationId,
   name: SITE.name,
   url: SITE_URL,
+  description: SITE.description,
   logo: {
     '@type': 'ImageObject',
+    '@id': `${SITE_URL}/#logo`,
     url: `${SITE_URL}/brand/logo-square.svg`,
+    contentUrl: `${SITE_URL}/brand/logo-square.svg`,
   },
-  description: SITE.description,
   email: CONTACT.email,
   telephone: CONTACT.phoneInternational,
   address: {
@@ -76,12 +97,17 @@ const organizationSchema = {
     streetAddress: 'Akay Trade Office, Tila Street, Azadegan Street',
     addressLocality: 'Urmia',
     addressRegion: 'West Azerbaijan',
-    postalCode: '',
     addressCountry: 'IR',
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: CONTACT.whatsappInternational,
+    contactType: 'sales',
+    availableLanguage: ['English', 'Persian'],
   },
   sameAs: [
     'https://www.facebook.com/share/18aBjqpNMT/',
-    'https://www.instagram.com/iran.sourcing.hub',
+    'https://www.instagram.com/iran.sourcing.hub?lqvp=MTFqMmIyajhub2F6cQ==',
     'https://www.linkedin.com/in/vahid-gholipour-81a13996/',
   ],
 };
@@ -98,14 +124,19 @@ const websiteSchema = {
     '@id': organizationId,
   },
 };
+
+const robotsContent = props.noindex
+  ? 'noindex, nofollow'
+  : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 ---
 
 <!-- Primary SEO -->
 <title>{props.title}</title>
 <meta name="title" content={props.title} />
 <meta name="description" content={props.description} />
-<meta name="robots" content={props.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
-<meta name="googlebot" content={props.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+<meta name="robots" content={robotsContent} />
+<meta name="googlebot" content={robotsContent} />
+<meta name="bingbot" content={robotsContent} />
 
 <link rel="canonical" href={canonicalUrl} />
 
@@ -116,8 +147,9 @@ const websiteSchema = {
 <meta property="og:title" content={props.title} />
 <meta property="og:description" content={props.description} />
 <meta property="og:image" content={imageUrl} />
-<meta property="og:image:alt" content={`${SITE.name} - Iranian Apple Export Supplier`} />
-<meta property="og:image:type" content="image/png" />
+<meta property="og:image:secure_url" content={imageUrl} />
+<meta property="og:image:type" content={imageMimeType} />
+<meta property="og:image:alt" content={`${SITE.name} - Iranian Apple Export Information`} />
 <meta property="og:locale" content="en_US" />
 
 <!-- Twitter / X -->
@@ -125,15 +157,11 @@ const websiteSchema = {
 <meta name="twitter:title" content={props.title} />
 <meta name="twitter:description" content={props.description} />
 <meta name="twitter:image" content={imageUrl} />
-<meta name="twitter:image:alt" content={`${SITE.name} - Iranian Apple Export Supplier`} />
+<meta name="twitter:image:alt" content={`${SITE.name} - Iranian Apple Export Information`} />
 
 <!-- Language -->
 <link rel="alternate" hreflang="en" href={canonicalUrl} />
 <link rel="alternate" hreflang="x-default" href={canonicalUrl} />
-
-<!-- Performance -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="dns-prefetch" href="//www.google-analytics.com" />
 
 <!-- Favicons -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
