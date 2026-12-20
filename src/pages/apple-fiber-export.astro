@@ -1,0 +1,325 @@
+
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import CTASection from '@/components/CTASection.astro';
+import RelatedResources from '@/components/RelatedResources.astro';
+import { CONTACT } from '@/lib/site';
+
+const faqs = [
+  {
+    question: 'What is apple fibre?',
+    answer:
+      'Apple fibre is a plant-derived ingredient obtained from apple materials, often including processed apple pomace. It contains dietary fibre in varying proportions depending on the raw material and manufacturing process.',
+  },
+  {
+    question: 'What are the main applications of apple fibre?',
+    answer:
+      'Potential applications include bakery products, cereal bars, meat products, snacks, dry food mixes and other formulations where dietary fibre, water retention or texture modification is required.',
+  },
+  {
+    question: 'Is apple fibre the same as apple powder?',
+    answer:
+      'No. Apple powder is a broad product category that may be made from juice, puree or other apple materials. Apple fibre is generally specified by its dietary fibre content and functional properties.',
+  },
+  {
+    question: 'What specifications should buyers request?',
+    answer:
+      'Important parameters include total dietary fibre, soluble and insoluble fibre where relevant, moisture, particle size, colour, water-holding capacity, bulk density, microbiological limits and contaminant levels.',
+  },
+  {
+    question: 'Can apple fibre be used in gluten-free products?',
+    answer:
+      'Apple fibre may be considered in some gluten-free formulations, but the final product must meet the buyer’s requirements for gluten control, cross-contact prevention and applicable food regulations.',
+  },
+  {
+    question: 'What is the HS code for apple fibre?',
+    answer:
+      'The correct customs classification depends on composition, processing, product presentation and intended use. Buyers should obtain confirmation from a qualified customs broker or customs authority before shipment.',
+  },
+  {
+    question: 'How can buyers request an export quotation?',
+    answer:
+      'Buyers should provide the destination country, intended application, dietary fibre target, particle size, quantity, packaging requirements and relevant testing standards. Availability and supplier capability must be confirmed before a commercial offer is issued.',
+  },
+];
+
+const relatedLinks = [
+  { label: 'Apple Powder Export', href: '/apple-powder-export/' },
+  { label: 'Apple Pomace Export', href: '/apple-pomace-export/' },
+  { label: 'Apple Pectin Export', href: '/apple-pectin-export/' },
+  { label: 'Dried Apple Export', href: '/dried-apple-export/' },
+  { label: 'Apple Puree Export', href: '/apple-puree-export/' },
+  { label: 'Apple Juice Concentrate Export', href: '/apple-juice-concentrate-export/' },
+  { label: 'Apple Export Process', href: '/apple-export-process/' },
+  { label: 'Request a Quotation', href: '/request-a-quotation/' },
+];
+---
+
+<BaseLayout
+  title="Apple Fibre Export from Iran | Dietary Fibre Ingredient"
+  description="Technical guide to apple fibre for food manufacturers and ingredient buyers. Explore dietary fibre specifications, functional properties, applications, quality control and export requirements."
+  path="/apple-fiber-export/"
+>
+  <Breadcrumbs
+    items={[
+      { label: 'Home', href: '/' },
+      { label: 'Apple Products', href: '/iranian-apple-varieties/' },
+      { label: 'Apple Fibre Export' },
+    ]}
+  />
+
+  <PageHero
+    eyebrow="FUNCTIONAL FOOD INGREDIENTS"
+    title="Apple Fibre Export from Iran"
+    description="Technical information for international buyers evaluating apple fibre as a plant-based dietary fibre ingredient for food manufacturing and industrial applications."
+  />
+
+  <article class="container-site py-14 lg:py-20">
+    <div class="prose-site mx-auto max-w-3xl">
+      <h2>What Is Apple Fibre?</h2>
+      <p>
+        Apple fibre is an ingredient derived from apple-based raw materials.
+        It is commonly produced through the processing of apple pomace, a
+        by-product of juice extraction and other apple-processing operations.
+      </p>
+      <p>
+        Depending on the manufacturing process, apple fibre may contain
+        different proportions of soluble and insoluble dietary fibre, along
+        with varying levels of residual sugars and other apple components.
+      </p>
+      <p>
+        For industrial buyers, the product should be evaluated according to
+        its analytical composition and functional performance rather than
+        relying only on the name apple fibre.
+      </p>
+
+      <h2>How Is Apple Fibre Produced?</h2>
+      <p>
+        Production generally begins with selected apple pomace or another
+        suitable apple-derived material. The raw material may undergo
+        separation, drying, milling and sieving to achieve the required
+        physical properties.
+      </p>
+      <p>
+        Depending on the intended application, additional processing may be
+        used to modify particle size, fibre concentration, colour or
+        functional characteristics.
+      </p>
+      <p>
+        Processing conditions can influence the final ingredient's water
+        absorption, texture, colour and suitability for different food
+        systems. Buyers should request process and specification information
+        from the supplier.
+      </p>
+
+      <h2>Functional Properties of Apple Fibre</h2>
+
+      <h3>Water-Holding Capacity</h3>
+      <p>
+        Apple fibre can absorb and retain water. This property may be useful
+        in formulations where moisture management, texture and product
+        consistency are important.
+      </p>
+      <p>
+        Actual performance depends on particle size, fibre composition,
+        processing history and the formulation in which the ingredient is
+        used.
+      </p>
+
+      <h3>Texture and Structure</h3>
+      <p>
+        Fibre particles can contribute to the texture and structure of
+        selected food products. The appropriate particle size and inclusion
+        level should be established through application testing.
+      </p>
+
+      <h3>Dietary Fibre Content</h3>
+      <p>
+        Apple fibre is evaluated partly by its dietary fibre composition.
+        Buyers should specify whether they require total dietary fibre or
+        separate soluble and insoluble fibre values.
+      </p>
+      <p>
+        Analytical results should identify the test method used because
+        different methods may produce different reported values.
+      </p>
+
+      <h2>Applications of Apple Fibre in Food Manufacturing</h2>
+
+      <h3>1. Bakery Products</h3>
+      <p>
+        Apple fibre may be evaluated in bread, biscuits, cakes, crackers and
+        other bakery formulations. It can influence moisture retention,
+        texture and the overall composition of the finished product.
+      </p>
+      <p>
+        Formulators should assess its effect on dough handling, volume,
+        softness and finished-product characteristics.
+      </p>
+
+      <h3>2. Meat and Alternative Protein Products</h3>
+      <p>
+        Certain formulations use plant fibres to influence water retention
+        and texture. Apple fibre may be assessed as one possible ingredient,
+        subject to product development trials and applicable food regulations.
+      </p>
+
+      <h3>3. Cereal Bars and Snacks</h3>
+      <p>
+        Apple fibre may be incorporated into cereal bars, snack products and
+        fruit-based formulations. Particle size, flavour and moisture
+        interaction should be considered during product development.
+      </p>
+
+      <h3>4. Dry Food Mixes</h3>
+      <p>
+        Selected apple fibre ingredients may be used in powdered blends and
+        dry food formulations. Flowability, dispersibility, bulk density and
+        moisture stability are relevant purchasing parameters.
+      </p>
+
+      <h3>5. Gluten-Free Formulations</h3>
+      <p>
+        Apple fibre may be evaluated as a plant-derived ingredient in some
+        gluten-free products. However, the ingredient's suitability does not
+        automatically make the finished product gluten-free.
+      </p>
+      <p>
+        Buyers should verify raw material controls, manufacturing
+        cross-contact prevention and the applicable gluten limits in the
+        destination market.
+      </p>
+
+      <h2>Apple Fibre Export Specifications</h2>
+      <p>
+        A commercial specification should describe both the composition and
+        the functional properties required by the buyer.
+      </p>
+      <ul>
+        <li><strong>Raw material:</strong> source and processing history.</li>
+        <li><strong>Total dietary fibre:</strong> percentage by weight and analytical method.</li>
+        <li><strong>Soluble fibre:</strong> where required by the application.</li>
+        <li><strong>Insoluble fibre:</strong> where required by the application.</li>
+        <li><strong>Moisture:</strong> measured percentage by weight.</li>
+        <li><strong>Particle size:</strong> mesh size or particle-size distribution.</li>
+        <li><strong>Water-holding capacity:</strong> test method and reported value.</li>
+        <li><strong>Colour and odour:</strong> agreed product characteristics.</li>
+        <li><strong>Bulk density:</strong> where relevant to handling and formulation.</li>
+        <li><strong>Microbiological quality:</strong> according to intended use.</li>
+        <li><strong>Contaminants:</strong> applicable pesticide, heavy metal and other limits.</li>
+        <li><strong>Ingredients:</strong> additives or processing aids, if any.</li>
+      </ul>
+
+      <h2>Quality Assurance and Laboratory Testing</h2>
+      <p>
+        Food ingredient buyers should establish quality requirements before
+        confirming a purchase. A product specification and certificate of
+        analysis can support the evaluation, but the required tests depend
+        on the intended application and destination market.
+      </p>
+      <p>
+        Relevant testing may include dietary fibre analysis, moisture,
+        microbiological parameters, foreign matter, pesticide residues and
+        heavy metals.
+      </p>
+      <p>
+        Buyers should also agree on sampling procedures, batch identification,
+        acceptance criteria and the process for handling non-conforming
+        shipments.
+      </p>
+
+      <h2>Packaging and Storage</h2>
+      <p>
+        Apple fibre should be protected from moisture, contamination and
+        unsuitable storage conditions. Packaging selection depends on
+        particle size, moisture sensitivity, order quantity and transport
+        conditions.
+      </p>
+      <p>
+        Food-contact packaging with suitable moisture barriers may be
+        considered. The final packaging format, net weight and labelling
+        requirements should be agreed with the buyer.
+      </p>
+      <p>
+        Storage instructions and shelf-life claims should be supported by
+        product-specific stability information.
+      </p>
+
+      <h2>Export Documentation and Customs Classification</h2>
+      <p>
+        Depending on the product and importing country, export documentation
+        may include:
+      </p>
+      <ul>
+        <li>Commercial invoice.</li>
+        <li>Packing list.</li>
+        <li>Certificate of origin, where required.</li>
+        <li>Technical product specification.</li>
+        <li>Certificate of analysis, where applicable.</li>
+        <li>Ingredient declaration and food-safety documents, where required.</li>
+        <li>Transport documents.</li>
+      </ul>
+      <p>
+        <strong>HS code:</strong> Apple fibre should not be assigned a tariff
+        code based solely on its commercial name. Classification depends on
+        composition, processing, presentation and applicable customs rules.
+        The final HS classification and national tariff digits should be
+        confirmed with a qualified customs broker or the relevant authority.
+      </p>
+
+      <h2>How to Prepare an Apple Fibre Inquiry</h2>
+      <p>
+        To evaluate a sourcing request, buyers should provide:
+      </p>
+      <ul>
+        <li>Destination country and port.</li>
+        <li>Intended food or industrial application.</li>
+        <li>Required total dietary fibre content.</li>
+        <li>Soluble and insoluble fibre requirements, if applicable.</li>
+        <li>Particle size and functional property targets.</li>
+        <li>Required laboratory tests and food-safety standards.</li>
+        <li>Estimated order quantity and purchasing frequency.</li>
+        <li>Packaging and delivery preferences.</li>
+      </ul>
+      <p>
+        Product availability, supplier capability, specifications and
+        commercial terms are subject to confirmation before an offer is made.
+      </p>
+
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((faq) => (
+        <details class="my-3 rounded-lg border border-border p-4">
+          <summary class="cursor-pointer font-semibold">
+            {faq.question}
+          </summary>
+          <p class="mb-0 mt-3">{faq.answer}</p>
+        </details>
+      ))}
+    </div>
+  </article>
+
+  <RelatedResources
+    title="Related Apple Products and Export Resources"
+    links={relatedLinks}
+  />
+
+  <CTASection
+    title="Discuss Your Apple Fibre Requirements"
+    description={`Send your destination, dietary fibre target, particle size and estimated quantity to our team via WhatsApp: ${CONTACT.whatsappInternational}`}
+  />
+</BaseLayout>
+
+<script type="application/ld+json" set:html={JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+})} />
