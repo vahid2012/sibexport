@@ -2,11 +2,22 @@
 ---
 import { NAV_GROUPS, SITE, CONTACT } from '@/lib/site';
 
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/+$/, '') || '/';
+
+const normalizePath = (path: string) =>
+  path.replace(/\/+$/, '') || '/';
 
 const isActive = (href: string) => {
-  if (href === '/') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(href);
+  const normalizedHref = normalizePath(href);
+
+  if (normalizedHref === '/') {
+    return currentPath === '/';
+  }
+
+  return (
+    currentPath === normalizedHref ||
+    currentPath.startsWith(`${normalizedHref}/`)
+  );
 };
 
 const groupIsActive = (group: (typeof NAV_GROUPS)[number]) => {
@@ -31,11 +42,12 @@ const groupIsActive = (group: (typeof NAV_GROUPS)[number]) => {
     >
       <img
         src="/brand/logo-horizontal.svg"
-        alt="SibExport - Iranian Fresh Apple and Processed Apple Export Supplier"
+        alt="SibExport"
         width="180"
         height="48"
         class="h-10 w-auto md:h-12"
         loading="eager"
+        fetchpriority="high"
         decoding="async"
       />
     </a>
@@ -76,6 +88,7 @@ const groupIsActive = (group: (typeof NAV_GROUPS)[number]) => {
               {group.href && (
                 <a
                   href={group.href}
+                  aria-current={isActive(group.href) ? 'page' : undefined}
                   class="mb-1 block rounded-lg px-4 py-2.5 text-sm font-bold text-forest-700 hover:bg-forest-50"
                 >
                   Explore {group.label}
@@ -142,7 +155,7 @@ const groupIsActive = (group: (typeof NAV_GROUPS)[number]) => {
 
       <a
         href="/request-a-quotation/"
-        class="inline-flex items-center justify-center rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md"
+        class="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 py-3 text-sm font-bold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 hover:shadow-md"
       >
         Request a Quote
       </a>
@@ -205,7 +218,7 @@ const groupIsActive = (group: (typeof NAV_GROUPS)[number]) => {
       {NAV_GROUPS.map((group) => (
         group.children.length > 0 ? (
           <details
-            class="mobile-nav-group border-b border-border/60"
+            class="mobile-nav-group group border-b border-border/60"
             open={groupIsActive(group)}
           >
             <summary
@@ -234,6 +247,7 @@ const groupIsActive = (group: (typeof NAV_GROUPS)[number]) => {
               {group.href && (
                 <a
                   href={group.href}
+                  aria-current={isActive(group.href) ? 'page' : undefined}
                   class="rounded-lg px-3 py-2.5 text-sm font-bold text-forest-700 hover:bg-forest-50"
                 >
                   Explore {group.label}
@@ -275,7 +289,7 @@ const groupIsActive = (group: (typeof NAV_GROUPS)[number]) => {
       <!-- Mobile CTA -->
       <a
         href="/request-a-quotation/"
-        class="mt-4 inline-flex items-center justify-center rounded-lg bg-primary px-5 py-3.5 text-base font-bold text-primary-foreground shadow-sm"
+        class="mt-4 inline-flex min-h-12 items-center justify-center rounded-lg bg-primary px-5 py-3.5 text-base font-bold text-primary-foreground shadow-sm"
       >
         Request a Quotation
       </a>
@@ -284,7 +298,7 @@ const groupIsActive = (group: (typeof NAV_GROUPS)[number]) => {
         href={CONTACT.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-input px-5 py-3.5 text-sm font-semibold text-forest-700"
+        class="mt-2 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-input px-5 py-3.5 text-sm font-semibold text-forest-700"
       >
         WhatsApp: {CONTACT.whatsappInternational}
       </a>
@@ -312,6 +326,7 @@ const groupIsActive = (group: (typeof NAV_GROUPS)[number]) => {
       iconClose.classList.toggle('hidden', !open);
 
       button.setAttribute('aria-expanded', String(open));
+
       button.setAttribute(
         'aria-label',
         open ? 'Close navigation menu' : 'Open navigation menu'
@@ -323,13 +338,39 @@ const groupIsActive = (group: (typeof NAV_GROUPS)[number]) => {
     });
 
     menu.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setOpen(false));
+      link.addEventListener('click', () => {
+        setOpen(false);
+      });
     });
 
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !menu.classList.contains('hidden')) {
+      if (
+        event.key === 'Escape' &&
+        !menu.classList.contains('hidden')
+      ) {
         setOpen(false);
         button.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+
+      if (
+        target instanceof Node &&
+        !menu.contains(target) &&
+        !button.contains(target) &&
+        !menu.classList.contains('hidden')
+      ) {
+        setOpen(false);
+      }
+    });
+
+    const desktopMedia = window.matchMedia('(min-width: 1024px)');
+
+    desktopMedia.addEventListener('change', (event) => {
+      if (event.matches) {
+        setOpen(false);
       }
     });
   }
