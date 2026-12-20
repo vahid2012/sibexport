@@ -5,7 +5,8 @@ export const SITE = {
   language: 'en',
   locale: 'en_US',
   tagline: 'From Iranian Orchards to Global Markets',
-  supportingTagline: 'Premium Iranian Apples and Processed Apple Products for Global Markets',
+  supportingTagline:
+    'Premium Iranian Apples and Processed Apple Products for Global Markets',
   description:
     'SibExport connects international buyers with Iranian apple sourcing opportunities, including fresh red, golden and green apples, dried apples, apple juice concentrate and other apple-based products. Explore product specifications, export information and request a quotation.',
   keywords: [
@@ -56,7 +57,7 @@ export type NavGroup = {
   children: NavLink[];
 };
 
-// Main navigation structure
+// Main navigation
 export const NAV_GROUPS: NavGroup[] = [
   {
     label: 'Home',
@@ -166,13 +167,16 @@ export const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
-// Flat navigation for components that still use NAV_LINKS
-export const NAV_LINKS: NavLink[] = NAV_GROUPS.flatMap((group) => [
-  ...(group.href ? [{ label: group.label, href: group.href }] : []),
-  ...group.children,
-]).filter(
-  (link, index, array) =>
-    array.findIndex((item) => item.href === link.href) === index
+// Generate a flat navigation list without duplicate URLs
+export const NAV_LINKS: NavLink[] = Array.from(
+  new Map(
+    NAV_GROUPS.flatMap((group) => [
+      ...(group.href
+        ? [{ label: group.label, href: group.href }]
+        : []),
+      ...group.children,
+    ]).map((link) => [link.href, link])
+  ).values()
 );
 
 export const FRESH_APPLE_LINKS: NavLink[] = [
