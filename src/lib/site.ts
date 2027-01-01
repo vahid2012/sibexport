@@ -151,6 +151,11 @@ export const NAV_GROUPS: NavGroup[] = [
     ],
   },
   {
+    label: 'Business Network',
+    href: '/business-network/',
+    children: [],
+  },
+  {
     label: 'Blog',
     href: '/blog/',
     children: [],
