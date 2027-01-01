@@ -13,9 +13,9 @@ export type SEOProps = {
 
 const props = Astro.props;
 
-const SITE_URL = SITE.domain.replace(/\\/+$/, '');
+const SITE_URL = SITE.domain.replace(/\/+$/, '');
 
-// Keep this path in sync with the committed public assets.
+// This file must exist in public/brand/
 const DEFAULT_IMAGE = `${SITE_URL}/images/home-hero.png`;
 
 const normalizePath = (path?: string) => {
@@ -29,8 +29,8 @@ const normalizePath = (path?: string) => {
   if (!cleanPath || cleanPath === '/') return '/';
 
   const normalized = cleanPath
-    .replace(/\\\\/g, '/')
-    .replace(/\\/+/g, '/');
+    .replace(/\\/g, '/')
+    .replace(/\/+/g, '/');
 
   const withLeadingSlash = normalized.startsWith('/')
     ? normalized
@@ -46,11 +46,11 @@ const canonicalUrl = `${SITE_URL}${normalizePath(props.path)}`;
 const normalizeImage = (value?: string) => {
   if (!value) return DEFAULT_IMAGE;
 
-  if (/^https?:\\/\\//i.test(value)) {
+  if (/^https?:\/\//i.test(value)) {
     return value;
   }
 
-  return `${SITE_URL}/${value.replace(/^\\/+/, '')}`;
+  return `${SITE_URL}/${value.replace(/^\/+/, '')}`;
 };
 
 const imageUrl = normalizeImage(props.ogImage);
@@ -72,7 +72,7 @@ const imageMimeType =
         : 'image/png';
 
 const safeJsonLd = (data: Record<string, unknown>) =>
-  JSON.stringify(data).replace(/</g, '\\\\u003c');
+  JSON.stringify(data).replace(/</g, '\\u003c');
 
 const organizationId = `${SITE_URL}/#organization`;
 const websiteId = `${SITE_URL}/#website`;
