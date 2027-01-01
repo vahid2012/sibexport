@@ -35,7 +35,7 @@ const inputClass =
 
 <BaseLayout
   title="Request a Quotation — Iranian Apple Export Prices | SibExport"
-  description="Request a quotation for Iranian apples: share your apple type, quantity, packaging and destination requirements and receive a tailored wholesale offer."
+  description="Request wholesale quotations for fresh Iranian apples and selected processed apple products. Share product specifications, quantity, packaging and destination requirements."
   path="/request-a-quotation/"
   ogImage="/images/quotation.png"
 >
@@ -45,7 +45,7 @@ const inputClass =
   <PageHero
     eyebrow="Get Started"
     title="Request a quotation"
-    description="Tell us what you need and we will respond with a tailored offer. The more detail you share, the more precise your quotation."
+    description="Select a fresh or processed apple product and share your quantity, destination, packaging and technical requirements. Availability and specifications are checked before an offer is made."
   />
 
   <section class="container-site py-14 lg:py-20">
@@ -152,7 +152,7 @@ const inputClass =
                 class={inputClass}
                 aria-describedby="appletype-error"
               >
-                <option value="" selected>Select apple type</option>
+                <option value="" selected>Select product</option>
                 {appleTypes.map((t) => (
                   <option value={t}>{t}</option>
                 ))}
