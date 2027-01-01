@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PageHero from '@/components/PageHero.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import CTASection from '@/components/CTASection.astro';
+
+const products = [
+  { name: 'Dried Apple', href: '/dried-apple-export/', audience: 'Snack, cereal, bakery and food manufacturers', detail: 'Slices, rings, cubes and pieces. Define moisture, water activity, ingredients, treatment, cut size and packaging.', fields: 'Form, moisture, water activity, ingredients, colour, microbiology and packaging' },
+  { name: 'Apple Juice Concentrate', href: '/apple-juice-concentrate-export/', audience: 'Beverage producers and ingredient buyers', detail: 'Concentrated apple juice for industrial formulations. Define Brix, acidity, pH, clarity, colour, microbiology and aseptic format.', fields: 'Brix and tolerance, acidity, pH, clarity, colour, turbidity, microbiology and drum net weight' },
+  { name: 'Apple Puree', href: '/apple-puree-export/', audience: 'Food processors, fruit-preparation and baby-food manufacturers', detail: 'Pulp-based apple ingredient. Define smooth or chunky texture, sieve, Brix, acidity, ingredients and thermal process.', fields: 'Texture, Brix, acidity, pH, particle size, ingredients, microbiology and packaging' },
+  { name: 'Apple Juice', href: '/apple-juice-export/', audience: 'Beverage companies, importers and distributors', detail: 'Clear or cloudy, single-strength or other agreed product forms. Specify composition and whether the product is NFC or reconstituted.', fields: 'Product type, Brix, acidity, pH, clarity, pulp, ingredients, pasteurisation and pack format' },
+  { name: 'Apple Cider Vinegar', href: '/apple-cider-vinegar-export/', audience: 'Food distributors, sauce and dressing manufacturers', detail: 'Fermented apple vinegar. Define acidity, filtration, mother/sediment preference, ingredients and food-contact packaging.', fields: 'Acidity, residual alcohol where specified, filtration, ingredients, microbiology and packaging' },
+  { name: 'Apple Pectin', href: '/apple-pectin-export/', audience: 'Jam, confectionery, dairy and ingredient manufacturers', detail: 'Specialized functional ingredient. Confirm manufacturer identity, grade, functionality and supporting technical documents before purchase.', fields: 'HM/LM type, degree of esterification, gel strength, setting characteristics, purity and COA' },
+  { name: 'Apple Pomace', href: '/apple-pomace-export/', audience: 'Feed, fibre, extraction and industrial processors', detail: 'Wet or dried apple-processing by-product. Intended use determines food/feed status, handling, preservation and applicable compliance.', fields: 'Wet/dried form, moisture, composition, intended use, microbiology, contaminants and storage' },
+  { name: 'Apple Powder', href: '/apple-powder-export/', audience: 'Food ingredient, beverage and formulation manufacturers', detail: 'Powder made from apple-derived feedstock. Confirm raw material, carrier content, drying method and end-use performance.', fields: 'Raw material, carrier/additives, moisture, particle size, solubility, bulk density and microbiology' },
+];
+const buyerChecklist = [
+  'Exact product identity and intended application',
+  'Destination country, port and applicable import requirements',
+  'Required quantity, unit and purchasing frequency',
+  'Target specification with test methods and tolerances',
+  'Ingredient declaration, additives and processing aids',
+  'Packaging, net weight, labelling and pallet requirements',
+  'Required COA, product data sheet and independent test reports',
+  'Delivery term, shipment window and payment expectations',
+];
+---
+<BaseLayout title="Processed Apple Products from Iran | Wholesale Sourcing | SibExport" description="Review eight apple-based product categories for industrial buyers: dried apple, concentrate, puree, juice, cider vinegar, pectin, pomace and powder. Compare specification requirements and request a quotation." path="/processed-apple-products/" ogImage="/images/home-hero.png">
+  <Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Processed Apple Products' }]} />
+  <PageHero eyebrow="Industrial Apple Ingredients" title="Processed apple products from Iran" description="Explore apple-based ingredients and processed products for food manufacturers, beverage producers, importers and industrial buyers. Product origin, supplier capability, availability and specifications are checked individually before any commercial offer." />
+  <section class="container-site py-12 lg:py-16">
+    <div class="mx-auto max-w-3xl">
+      <h2 class="text-2xl font-bold sm:text-3xl">Choose the product by its actual specification</h2>
+      <p class="mt-4 leading-relaxed text-muted-foreground">Product names alone are not sufficient for an industrial purchase. Two products with the same name can differ in raw material, processing method, composition, performance and food-safety status. Use the product pages below to prepare a technical inquiry. SibExport provides a sourcing inquiry channel; it does not imply that every listed product is manufactured in-house, permanently stocked or available at a guaranteed capacity.</p>
+    </div>
+    <div class="mt-9 grid gap-5 md:grid-cols-2">
+      {products.map((product) => (
+        <article class="rounded-xl border border-border bg-card p-6 shadow-sm">
+          <h3 class="text-xl font-semibold"><a href={product.href} class="text-forest-700 underline-offset-4 hover:underline">{product.name}</a></h3>
+          <p class="mt-2 text-sm font-medium text-muted-foreground">{product.audience}</p>
+          <p class="mt-3 text-sm leading-relaxed">{product.detail}</p>
+          <p class="mt-4 border-t border-border pt-3 text-xs leading-relaxed text-muted-foreground"><strong class="text-foreground">Key buyer specification:</strong> {product.fields}</p>
+          <a href={product.href} class="mt-4 inline-flex text-sm font-semibold text-forest-700 hover:underline">View product information →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+  <section class="bg-secondary/50 py-12 lg:py-16">
+    <div class="container-site grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl font-bold sm:text-3xl">What serious buyers should verify</h2>
+        <p class="mt-3 leading-relaxed text-muted-foreground">Before comparing prices, make sure suppliers are quoting the same product definition, test methods, tolerances and delivery basis. Ask for lot-specific evidence rather than relying on generic marketing statements.</p>
+        <ul class="mt-6 space-y-3">{buyerChecklist.map((item) => <li class="flex gap-3 text-sm leading-relaxed"><span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-forest-600" aria-hidden="true"></span><span>{item}</span></li>)}</ul>
+      </div>
+      <div class="rounded-xl border border-border bg-card p-6 shadow-sm">
+        <h2 class="text-xl font-bold">Documents to request from the producer</h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted-foreground">Depending on product and destination, request the relevant documents before committing to an order:</p>
+        <ul class="mt-5 space-y-3 text-sm">
+          <li><strong>Product specification / TDS:</strong> product identity, composition, measurable limits and test methods.</li>
+          <li><strong>Lot-specific COA:</strong> actual test results tied to the batch offered, not only a generic sample sheet.</li>
+          <li><strong>Ingredient and allergen declarations:</strong> including carriers, additives and processing aids where applicable.</li>
+          <li><strong>Food-safety evidence:</strong> relevant microbiological, chemical, contaminant and residue results.</li>
+          <li><strong>Certification:</strong> verify certificate holder, site, scope, issuer and validity; never infer certification from a supplier logo.</li>
+          <li><strong>Traceability and export documents:</strong> batch identification, origin and destination-specific documents where required.</li>
+        </ul>
+        <p class="mt-5 rounded-lg bg-secondary p-4 text-xs leading-relaxed text-muted-foreground">No certificate, capacity, shelf life, price, HS classification or technical value is represented here as universally applicable. Each must be supported by the relevant producer's current documentation and checked against the destination market.</p>
+      </div>
+    </div>
+  </section>
+  <section class="container-site py-12 lg:py-16">
+    <div class="mx-auto max-w-3xl">
+      <h2 class="text-2xl font-bold sm:text-3xl">How to submit a useful processed-product inquiry</h2>
+      <p class="mt-3 leading-relaxed text-muted-foreground">Send the product name, intended application, destination, quantity and technical data sheet or specification. If you do not have a complete specification, describe the application and the properties that matter to your production line. We can then assess whether a suitable sourcing route can be identified.</p>
+      <p class="mt-4 text-sm leading-relaxed text-muted-foreground">Availability, supplier identity, manufacturing capability, origin, test results, packaging and commercial terms remain subject to verification. No purchase should be confirmed until the agreed specification and supporting documents have been reviewed.</p>
+      <a href="/request-a-quotation/" class="mt-6 inline-flex rounded-md bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground hover:bg-primary/90">Request a processed-product quotation</a>
+    </div>
+  </section>
+  <CTASection title="Discuss your apple ingredient requirements" description="Send your product specification, intended application, quantity and destination so the sourcing feasibility can be reviewed." />
+</BaseLayout>
