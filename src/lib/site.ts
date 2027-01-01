@@ -1,4 +1,4 @@
-
+ 
 export const SITE = {
   name: 'SibExport',
   domain: 'https://sibexport.ir',
@@ -241,6 +241,10 @@ export const FOOTER_COMPANY_LINKS: NavLink[] = [
   {
     label: 'About SibExport',
     href: '/about/',
+  },
+  {
+    label: 'Business Network',
+    href: '/business-network/',
   },
   {
     label: 'Export Destinations',
