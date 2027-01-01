@@ -5,15 +5,26 @@ import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import { CONTACT } from '@/lib/site';
 
 const appleTypes = [
-  'Red Apple',
-  'Golden Apple',
-  'Green Apple',
-  'Mixed Varieties',
-  'Other / Not Sure',
+  'Fresh Red Apple',
+  'Fresh Golden Apple',
+  'Fresh Green Apple',
+  'Mixed Fresh Apple Varieties',
+  'Dried Apple',
+  'Apple Juice Concentrate',
+  'Apple Puree',
+  'Apple Juice',
+  'Apple Cider Vinegar',
+  'Apple Pectin',
+  'Apple Pomace',
+  'Apple Powder',
+  'Other Apple Product / Not Sure',
 ];
-const units = ['Kilograms', 'Metric Tons', 'Cartons'];
+const units = ['Metric Tons', 'Kilograms', 'Liters', 'Drums', 'Cartons', 'Units', 'To Be Discussed'];
 const packaging = [
   'Standard Export Carton',
+  'Aseptic Drums',
+  'Food-Grade Bags',
+  'Retail Packaging',
   'Buyer-Specified Packaging',
   'Palletized Packaging',
   'Other / To Be Discussed',
@@ -132,7 +143,7 @@ const inputClass =
             </div>
             <div>
               <label for="appletype" class="mb-1.5 block text-sm font-medium"
-                >Apple type <span class="text-destructive" aria-hidden="true">*</span></label
+                >Product / product type <span class="text-destructive" aria-hidden="true">*</span></label
               >
               <select
                 id="appletype"
@@ -211,7 +222,7 @@ const inputClass =
                 id="notes"
                 name="notes"
                 rows="4"
-                placeholder="Sizes, grades, delivery timeline, labeling..."
+                placeholder="For processed products: Brix, acidity, pH, moisture, ingredients, particle size, pectin grade, filtration, packaging, COA or other technical requirements..."
                 class={inputClass}></textarea>
             </div>
           </div>
@@ -344,14 +355,14 @@ const inputClass =
 
   const buildMessage = (d: ReturnType<typeof collect>) =>
     [
-      'New Apple Export Quotation Request',
+      'New Apple Product Quotation Request',
       '',
       `Full Name: ${d.fullname}`,
       `Company: ${d.company || '—'}`,
       `Country: ${d.country}`,
       `Business Email: ${d.email}`,
       `WhatsApp: ${d.whatsapp}`,
-      `Apple Type: ${d.appletype}`,
+      `Product: ${d.appletype}`,
       `Quantity: ${d.quantity} ${d.unit}`,
       `Packaging: ${d.packaging || 'To be discussed'}`,
       `Destination: ${d.destination || '—'}`,
