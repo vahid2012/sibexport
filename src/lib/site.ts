@@ -88,7 +88,7 @@ export const NAV_GROUPS: NavGroup[] = [
   },
   {
     label: 'Processed Apple Products',
-    href: '/dried-apple-export/',
+    href: '/processed-apple-products/',
     children: [
       {
         label: 'Dried Apple Export',
@@ -199,6 +199,10 @@ export const FRESH_APPLE_LINKS: NavLink[] = [
 ];
 
 export const PROCESSED_PRODUCT_LINKS: NavLink[] = [
+  {
+    label: 'All Processed Apple Products',
+    href: '/processed-apple-products/',
+  },
   {
     label: 'Dried Apple Export',
     href: '/dried-apple-export/',
